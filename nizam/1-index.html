@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>نظام لمحلك — بسهولة ووضوح | max للإعلان</title>
+<meta name="description" content="نظام إدارة محلات على جوالك: مبيعات، مخزون، مصاريف، ديون، موردين وتقارير. اطلب نظامك هسه.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b16;
+  --bg2:#0b1224;
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.09);
+  --gold:#f2b63d;
+  --gold2:#ffd97a;
+  --teal:#0f4c81;
+  --teal2:#18a0c9;
+  --ink:#eef2fa;
+  --mut:#9aa7c2;
+  --green:#1fae62;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  overflow-x:hidden;
+  line-height:1.75;
+}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block}
+/* ambient background */
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+.orb-a{width:420px;height:420px;background:radial-gradient(circle,#0f4c81 0%,transparent 70%);top:-120px;left:-120px;animation:drift 14s ease-in-out infinite alternate}
+.orb-b{width:380px;height:380px;background:radial-gradient(circle,rgba(242,182,61,.55) 0%,transparent 70%);top:30%;right:-160px;animation:drift 18s ease-in-out infinite alternate-reverse}
+.orb-c{width:340px;height:340px;background:radial-gradient(circle,#123a63 0%,transparent 70%);bottom:-100px;left:20%;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,40px) scale(1.12)}}
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:radial-gradient(rgba(255,255,255,.6) 1px,transparent 1px);background-size:26px 26px}
+.wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:0 20px}
+/* header */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,11,22,.72);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}
+.brand .m{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal2),var(--teal));display:grid;place-items:center;font-weight:900;color:#fff;box-shadow:0 6px 18px rgba(24,160,201,.35)}
+.hd-cta{font-size:14px;font-weight:800;color:#0b1224;background:linear-gradient(135deg,var(--gold2),var(--gold));padding:9px 18px;border-radius:999px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.hd-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(242,182,61,.4)}
+/* hero */
+.hero{position:relative;padding:74px 0 40px;text-align:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--gold2);
+  border:1px solid rgba(242,182,61,.35);background:rgba(242,182,61,.08);padding:7px 16px;border-radius:999px;margin-bottom:22px}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(242,182,61,.5)}50%{box-shadow:0 0 0 7px rgba(242,182,61,0)}}
+h1{font-size:clamp(34px,7.5vw,60px);font-weight:900;line-height:1.35;margin-bottom:18px}
+h1 .glow{background:linear-gradient(120deg,var(--gold2),var(--gold) 45%,#e8912d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);font-size:clamp(16px,3.6vw,20px);max-width:620px;margin:0 auto 30px}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:17px;padding:15px 34px;border-radius:16px;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn-gold{color:#22160a;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 12px 30px rgba(242,182,61,.32)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(242,182,61,.45)}
+.btn-ghost{color:var(--ink);border:1px solid var(--line);background:var(--card)}
+.btn-ghost:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.25)}
+.btn svg{flex:none}
+/* hero phone */
+.hero-stage{margin-top:56px;display:flex;justify-content:center;perspective:1200px}
+.phone{width:min(300px,80vw);aspect-ratio:9/18.6;border-radius:44px;background:#0d1526;border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 0 0 10px #0a0f1d,0 0 0 11px rgba(255,255,255,.08),0 50px 90px rgba(0,0,0,.65),0 0 90px rgba(24,160,201,.18);
+  overflow:hidden;position:relative;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-14px) rotateX(2deg)}}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:22px;background:#0a0f1d;border-radius:12px;z-index:5}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;font-size:12px;text-align:right}
+.app-bar{background:linear-gradient(135deg,#12548e,#0b3c68);padding:30px 14px 12px;color:#fff;display:flex;align-items:center;justify-content:space-between}
+.app-bar .t{font-weight:800;font-size:14px}
+.app-bar .d{font-size:10px;opacity:.75}
+.app-bar .mi{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-weight:900}
+.app-body{flex:1;background:#f2f5fa;color:#12203a;padding:12px;overflow:hidden}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kpi{background:#fff;border-radius:12px;padding:9px 10px;box-shadow:0 2px 8px rgba(10,30,60,.06)}
+.kpi .l{font-size:10px;color:#5a6b8c}
+.kpi .v{font-size:15px;font-weight:900;color:#0f4c81}
+.kpi .v.g{color:var(--green)}
+.kpi .v.r{color:#c0392b}
+.list{background:#fff;border-radius:12px;padding:9px 10px;box-shadow:0 2px 8px rgba(10,30,60,.06)}
+.list h4{font-size:11px;color:#5a6b8c;margin-bottom:6px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px dashed #e3e9f2;font-size:11px}
+.row:first-of-type{border-top:none}
+.row .p{font-weight:700;color:#12203a}
+.row .a{font-weight:800;color:#0f4c81}
+.pill{font-size:9px;font-weight:800;padding:2px 8px;border-radius:999px}
+.pill.ok{background:#e3f6ec;color:#157a44}
+.pill.low{background:#fdeaea;color:#c0392b}
+.app-tabs{background:#fff;border-top:1px solid #e3e9f2;display:flex;justify-content:space-around;padding:8px 4px;color:#7d8cab;font-size:9.5px}
+.app-tabs .on{color:#0f4c81;font-weight:800}
+.app-tabs span{display:flex;flex-direction:column;align-items:center;gap:2px}
+.app-tabs i{font-style:normal;font-size:14px}
+/* sections */
+section{padding:72px 0}
+h2{font-size:clamp(26px,5.6vw,40px);font-weight:900;text-align:center;margin-bottom:14px}
+h2 .glow{color:var(--gold)}
+.sec-sub{text-align:center;color:var(--mut);max-width:560px;margin:0 auto 44px;font-size:16.5px}
+/* pain */
+.pain-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:640px){.pain-grid{grid-template-columns:repeat(3,1fr)}}
+.pain{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:center;font-weight:700;font-size:16.5px}
+.pain .x{color:#ff7b6b;font-size:22px;display:block;margin-bottom:8px}
+/* steps */
+.steps{display:grid;gap:16px;grid-template-columns:1fr;counter-reset:s}
+@media(min-width:640px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 20px 22px;transition:transform .25s,border-color .25s}
+.step:hover{transform:translateY(-6px);border-color:rgba(242,182,61,.4)}
+.step .n{counter-increment:s;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#22160a;
+  background:linear-gradient(135deg,var(--gold2),var(--gold));margin-bottom:14px;box-shadow:0 8px 20px rgba(242,182,61,.3)}
+.step .n::before{content:counter(s)}
+.step h3{font-size:17.5px;margin-bottom:6px}
+.step p{color:var(--mut);font-size:14.5px}
+/* features */
+.feat-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:640px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.feat-grid{grid-template-columns:repeat(3,1fr)}}
+.feat{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .25s,border-color .25s}
+.feat:hover{transform:translateY(-6px);border-color:rgba(24,160,201,.5)}
+.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;margin-bottom:14px;background:rgba(24,160,201,.14);border:1px solid rgba(24,160,201,.3)}
+.feat h3{font-size:18px;margin-bottom:6px}
+.feat p{color:var(--mut);font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+.chip{font-size:14px;font-weight:700;color:var(--gold2);border:1px solid rgba(242,182,61,.3);background:rgba(242,182,61,.07);padding:9px 18px;border-radius:999px}
+/* screens */
+.screens{display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.mini-phone{width:min(240px,72vw);aspect-ratio:9/18.6;border-radius:36px;background:#0d1526;border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 0 0 8px #0a0f1d,0 0 0 9px rgba(255,255,255,.07),0 34px 60px rgba(0,0,0,.6);overflow:hidden;position:relative;transition:transform .3s}
+.mini-phone:hover{transform:translateY(-8px) scale(1.02)}
+.mini-phone .app-bar{padding:24px 12px 10px}
+.mini-phone .app-bar .t{font-size:12px}
+.field{background:#fff;border:1px solid #dbe3ef;border-radius:10px;padding:8px 10px;font-size:10.5px;color:#8a97b3;margin-bottom:8px}
+.btn-add{display:block;text-align:center;background:var(--green);color:#fff;font-weight:800;font-size:11px;border-radius:10px;padding:8px;margin:8px 0}
+.total-bar{display:flex;justify-content:space-between;background:#0f4c81;color:#fff;border-radius:10px;padding:8px 10px;font-size:11px;font-weight:800}
+/* final cta */
+.final{text-align:center;background:linear-gradient(180deg,rgba(15,76,129,.22),rgba(242,182,61,.08));border:1px solid var(--line);border-radius:28px;padding:56px 24px;margin:20px 0 0}
+.final p{color:var(--mut);max-width:480px;margin:0 auto 28px}
+.wa-note{margin-top:16px;font-size:13.5px;color:var(--mut)}
+/* footer */
+footer{border-top:1px solid var(--line);margin-top:72px;padding:34px 0 44px;text-align:center;color:var(--mut);font-size:14px}
+footer .fbrand{font-weight:900;font-size:19px;color:var(--ink);margin-bottom:6px}
+footer .fbrand span{color:var(--gold)}
+footer a{color:var(--gold2);text-decoration:none}
+/* reveal animation */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .phone,.orb-a,.orb-b,.orb-c,.badge .dot{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+<div class="noise"></div>
+
+<header>
+  <div class="hd">
+    <div class="brand"><span class="m">M</span> max <span style="color:var(--gold)">للإعلان</span></div>
+    <a class="hd-cta" href="https://wa.me/249129556616?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener">اطلب نظامك</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge reveal"><span class="dot"></span> نظام إدارة المحلات — على جوالك</div>
+    <h1 class="reveal">نظام لمحلك…<br><span class="glow">بسهولة ووضوح</span></h1>
+    <p class="sub reveal">مبيعاتك، مخزونك، مصاريفك وديون زبائنك — كلها في مكان واحد، في جوالك، وانت عارف كل حاجة أول بأول.</p>
+    <div class="cta-row reveal">
+      <a class="btn btn-gold" href="https://wa.me/249129556616?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.6 1 1.4 1.8 2.4 2.4.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .6-.2 1.1z"/></svg>
+        اطلب نظامك هسه
+      </a>
+      <a class="btn btn-ghost" href="#how">شوف كيف بيشتغل</a>
+    </div>
+
+    <div class="hero-stage reveal">
+      <div class="phone">
+        <div class="screen">
+          <div class="app-bar">
+            <div><div class="t">ماكس ستور</div><div class="d num">01-12-2026</div></div>
+            <div class="mi">M</div>
+          </div>
+          <div class="app-body">
+            <div class="cards2">
+              <div class="kpi"><div class="l">مبيعات اليوم</div><div class="v num">145,000</div></div>
+              <div class="kpi"><div class="l">النقود الداخلة</div><div class="v g num">120,000</div></div>
+              <div class="kpi"><div class="l">المصاريف</div><div class="v r num">15,000</div></div>
+              <div class="kpi"><div class="l">الربح</div><div class="v g num">38,500</div></div>
+            </div>
+            <div class="list">
+              <h4>آخر المبيعات</h4>
+              <div class="row"><span class="p">كفر ايفون 14 شفاف ×<span class="num">2</span></span><span class="a num">16,000</span></div>
+              <div class="row"><span class="p">سماعة بلوتوث ×<span class="num">1</span></span><span class="a num">20,000</span></div>
+              <div class="row"><span class="p">اسكرينة حماية ×<span class="num">2</span></span><span class="a num">10,000</span></div>
+              <div class="row"><span class="p">شاحن سريع ×<span class="num">1</span></span><span class="a num">12,500</span></div>
+            </div>
+          </div>
+          <div class="app-tabs">
+            <span class="on"><i>⌂</i>الرئيسية</span><span><i>＋</i>بيع</span><span><i>▤</i>المخزون</span><span><i>✎</i>الديون</span><span><i>⋯</i>المزيد</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIN -->
+  <section>
+    <div class="pain-grid">
+      <div class="pain reveal"><span class="x">✕</span> البضاعة بتخلص وانت ما عارف؟</div>
+      <div class="pain reveal"><span class="x">✕</span> الديون متفرقة في الدفاتر؟</div>
+      <div class="pain reveal"><span class="x">✕</span> حساب آخر اليوم بياخد منك ساعات؟</div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <h2 class="reveal">كيف بيشتغل؟ <span class="glow">أربع خطوات بس</span></h2>
+    <p class="sec-sub reveal">من غير كمبيوتر ومن غير تعقيد — النظام كلو في جوالك.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="n"></div><h3>افتح الرابط</h3><p>من أي جوال، مباشرة من المتصفح — بدون تحميل ولا متجر تطبيقات.</p></div>
+      <div class="step reveal"><div class="n"></div><h3>ثبّتو على شاشتك</h3><p>بضغطة واحدة بقى زي أي تطبيق على شاشة جوالك، تفتحو طوالي.</p></div>
+      <div class="step reveal"><div class="n"></div><h3>سجّل البيع</h3><p>الفاتورة بتطلع في ثواني، والمخزون بينقص لوحدو والحساب بيطلع.</p></div>
+      <div class="step reveal"><div class="n"></div><h3>تابع تقاريرك</h3><p>ملخص يومك وشهرك قدامك: مبيعات، أرباح ومصاريف — من أي مكان.</p></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <h2 class="reveal">شنو بيديك النظام؟</h2>
+    <p class="sec-sub reveal">كل اللي محلك محتاجو عشان يمشي مرتب وواضح.</p>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="ic">🧾</div><h3>المبيعات</h3><p>سجّل البيع نقدي أو بالدين، والفاتورة جاهزة في ثواني — مع التعديل والمرتجعات.</p></div>
+      <div class="feat reveal"><div class="ic">📦</div><h3>المخزون</h3><p>كل صنف وكميتو قدامك، والبضاعة الناقصة بتنبهك قبل ما تخلص.</p></div>
+      <div class="feat reveal"><div class="ic">💸</div><h3>المصاريف</h3><p>كل جنيه طالع من المحل مسجل، ومكانو معروف في الحساب.</p></div>
+      <div class="feat reveal"><div class="ic">🤝</div><h3>الديون</h3><p>ديون الزبائن مرتبة: من سدد، ومن باقي عليهو — من غير دفاتر.</p></div>
+      <div class="feat reveal"><div class="ic">🚚</div><h3>الموردين</h3><p>حسابات الموردين وتوريداتهم في مكان واحد، واضحة ومتابعة.</p></div>
+      <div class="feat reveal"><div class="ic">📊</div><h3>التقارير</h3><p>ملخص اليوم والشهر: مبيعات، نقود داخلة، أرباح ومصاريف — بضغطة.</p></div>
+    </div>
+    <div class="chips reveal">
+      <span class="chip">حسابات للمالك والعمال</span>
+      <span class="chip">تطبيق أندرويد</span>
+      <span class="chip">بيشتغل على أي جوال</span>
+      <span class="chip">نسخة احتياطية لبياناتك</span>
+    </div>
+  </section>
+
+  <!-- SCREENS -->
+  <section>
+    <h2 class="reveal">شوف النظام <span class="glow">من جوّه</span></h2>
+    <p class="sec-sub reveal">شاشات حقيقية من النظام — واضحة وسريعة، مصممة للجوال.</p>
+    <div class="screens">
+      <div class="mini-phone reveal">
+        <div class="screen">
+          <div class="app-bar"><div class="t">فاتورة جديدة</div><div class="mi">M</div></div>
+          <div class="app-body">
+            <div class="field">باركود (اكتب أو اسكان) ثم Enter</div>
+            <div class="list">
+              <div class="row"><span class="p">كفر ايفون 14 شفاف</span><span class="a num">8,000</span></div>
+              <div class="row"><span class="p">× <span class="num">2</span> — <span class="num">16,000</span> جنيه</span><span class="pill ok">متوفر</span></div>
+              <div class="row"><span class="p">سماعة بلوتوث</span><span class="a num">20,000</span></div>
+            </div>
+            <div class="btn-add">أضف للفاتورة</div>
+            <div class="total-bar"><span>الإجمالي</span><span class="num">36,000</span></div>
+          </div>
+          <div class="app-tabs"><span><i>⌂</i>الرئيسية</span><span class="on"><i>＋</i>بيع</span><span><i>▤</i>المخزون</span><span><i>✎</i>الديون</span><span><i>⋯</i>المزيد</span></div>
+        </div>
+      </div>
+      <div class="mini-phone reveal">
+        <div class="screen">
+          <div class="app-bar"><div class="t">المخزون</div><div class="mi">M</div></div>
+          <div class="app-body">
+            <div class="field">دوّر على صنف…</div>
+            <div class="list">
+              <div class="row"><span class="p">كفر ايفون 14 شفاف</span><span class="a num">12 قطعة</span></div>
+              <div class="row"><span class="p">سماعة بلوتوث</span><span class="a num">7 قطع</span></div>
+              <div class="row"><span class="p">اسكرينة حماية</span><span class="pill low">ناقص — <span class="num">2</span></span></div>
+              <div class="row"><span class="p">شاحن سريع</span><span class="a num">15 قطعة</span></div>
+              <div class="row"><span class="p">كيبل Type-C</span><span class="a num">23 قطعة</span></div>
+            </div>
+          </div>
+          <div class="app-tabs"><span><i>⌂</i>الرئيسية</span><span><i>＋</i>بيع</span><span class="on"><i>▤</i>المخزون</span><span><i>✎</i>الديون</span><span><i>⋯</i>المزيد</span></div>
+        </div>
+      </div>
+      <div class="mini-phone reveal">
+        <div class="screen">
+          <div class="app-bar"><div class="t">الديون</div><div class="mi">M</div></div>
+          <div class="app-body">
+            <div class="list">
+              <h4>ديون الزبائن</h4>
+              <div class="row"><span class="p">أحمد ع.</span><span class="a num">20,000</span></div>
+              <div class="row"><span class="p">سدد <span class="num">12,000</span> — باقي <span class="num">8,000</span></span><span class="pill ok">جزئي</span></div>
+              <div class="row"><span class="p">محمد س.</span><span class="a num">6,500</span></div>
+              <div class="row"><span class="p">إجمالي الباقي</span><span class="pill low num">34,500</span></div>
+            </div>
+          </div>
+          <div class="app-tabs"><span><i>⌂</i>الرئيسية</span><span><i>＋</i>بيع</span><span><i>▤</i>المخزون</span><span class="on"><i>✎</i>الديون</span><span><i>⋯</i>المزيد</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section>
+    <div class="final reveal">
+      <h2>جاهز ترتّب محلك؟</h2>
+      <p>كلّمني واتساب هسه، احكي لي عن محلك وبضاعتك — ونظامك بيتجهز ليك.</p>
+      <a class="btn btn-gold" href="https://wa.me/249129556616?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%84%D9%85%D8%AD%D9%84%D9%8A" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5-.3.6-.6.8-.4 1.1.6 1 1.4 1.8 2.4 2.4.3.2.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4 0 .1 0 .6-.2 1.1z"/></svg>
+        اطلب نظامك هسه
+      </a>
+      <div class="wa-note">واتساب: <a href="https://wa.me/249129556616" target="_blank" rel="noopener" style="color:var(--gold2);text-decoration:none"><span class="num">0129556616</span></a></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">max <span>للإعلان</span></div>
+    <div>صفحات، فيديوهات وأنظمة لنشاطك — <span class="num">0129556616</span></div>
+  </div>
+</footer>
+
+<script>
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
