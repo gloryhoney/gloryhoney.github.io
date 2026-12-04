@@ -1,5 +1,5 @@
 /* Max Store service worker: network-first when online, cached shell when offline. */
-var V='mx7lkfsz';
+var V='mx89rust';
 var SHELL=['./','index.html','app.js','boot.js','config.js','app.css','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','icons/apple-touch-icon-180.png','icons/favicon-32.png'];
 
